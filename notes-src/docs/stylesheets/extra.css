@@ -75,7 +75,7 @@
 /* Course-scoped sidebar (overrides/partials/nav.html) */
 .md-nav--primary .nb-back { opacity: .75; font-size: .95em; }
 .md-nav--primary .nb-back:hover { opacity: 1; }
-.md-nav--primary .nb-course { margin-top: 1em; }
+.md-nav--primary .nb-course { margin-top: 1.8em; }
 .md-nav--primary .nb-area {
   display: block; margin: 0 .6rem .2rem;
   font-size: .7rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
@@ -215,3 +215,20 @@ html[data-nb-drafts="shown"] .nb-draft-link { opacity: .6; font-style: italic; }
 
 /* ---------- Wider page on laptops and desktops (Material's default cap is 61rem ≈ 1220px) ---------- */
 .md-grid { max-width: 72rem; }   /* ≈ 1440px: more room for text and equations between the sidebars */
+
+/* ---------- Full sidebar tree: field title > area headings > course links ---------- */
+.md-nav--primary .nb-field > .md-nav__link { font-weight: 700; }
+.md-nav--primary .nb-tree { margin-top: .2em; }
+.md-nav--primary .nb-tree-area { margin-top: .6em; }
+.md-nav--primary .nb-tree-area-title {
+  display: block; margin: 0 .6rem .1rem;
+  font-size: .65rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--md-default-fg-color--light);
+}
+.md-nav--primary .nb-tree-area > .md-nav__list { margin-left: .4rem; }
+[data-md-color-scheme="slate"] .md-nav--primary .nb-field > .md-nav__link { color: var(--nb-title-red); }
+[data-md-color-scheme="slate"] .md-nav--primary .nb-field > .md-nav__link:hover { color: var(--md-accent-fg-color); }
+@media screen and (max-width: 76.234375em) {
+  /* In the phone/tablet menu, line the "Course Notes" title up with the links */
+  .md-nav--primary > .md-nav__list > .nb-group-title > span { padding: 0 .8rem; }
+}

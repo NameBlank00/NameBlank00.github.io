@@ -70,7 +70,8 @@ build fails and the live site keeps its previous version.
 
 A page whose `!!! note "In progress"` box comes before its first `##` section is a
 placeholder. Links to placeholders are hidden in the sidebar, page lists and
-Previous/Next cards, and so is any section whose pages are all placeholders. As soon
+Previous/Next cards, and so is any section whose pages are all placeholders,
+including headings on overview pages (e.g. "Relativity" on the Physics page). As soon
 as a page gets real content (the box is removed), it appears everywhere
 automatically. See `hooks/drafts.py` and `docs/javascripts/drafts.js`.
 

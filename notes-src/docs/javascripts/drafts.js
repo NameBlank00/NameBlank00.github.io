@@ -28,6 +28,30 @@
     });
     document.querySelectorAll(".md-footer a.nb-draft-link, .md-sidebar--primary a.nb-draft-link")
       .forEach(function (a) { a.classList.add("nb-draft"); });
+    // A page heading (e.g. "Relativity" on the Physics page) is hidden when everything under
+    // it, up to the next heading of the same level, is hidden; so is its "On this page" entry.
+    var hidden = function (el) {
+      return el.classList.contains("nb-draft") ||
+        (/^(UL|OL)$/.test(el.tagName) && el.children.length > 0 &&
+         Array.prototype.every.call(el.children, function (li) { return li.classList.contains("nb-draft"); }));
+    };
+    ["H4", "H3", "H2"].forEach(function (tag) {
+      document.querySelectorAll(".md-content " + tag).forEach(function (h) {
+        var level = +tag[1], body = [];
+        for (var n = h.nextElementSibling; n; n = n.nextElementSibling) {
+          if (/^H[1-6]$/.test(n.tagName) && +n.tagName[1] <= level) break;
+          body.push(n);
+        }
+        if (!body.length || !body.some(function (el) { return el.querySelector("a.nb-draft-link") || el.classList.contains("nb-draft"); })) return;
+        if (!body.every(hidden)) return;
+        h.classList.add("nb-draft");
+        body.forEach(function (el) { el.classList.add("nb-draft"); });
+        if (h.id) {
+          var toc = document.querySelector('.md-sidebar--secondary a[href="#' + h.id + '"]');
+          if (toc && toc.parentElement) toc.parentElement.classList.add("nb-draft");
+        }
+      });
+    });
     // The "Course Notes" title is hidden when nothing below it is left.
     document.querySelectorAll(".nb-group-title").forEach(function (t) {
       var n = t.nextElementSibling, any = false;

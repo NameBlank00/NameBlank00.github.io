@@ -4,7 +4,8 @@
   nav: Field (Mathematics / Physics) > Area (Mathematical Logic) > Course (Set Theory) > chapters
 
   - On the notes home and on a field's index page the full tree is shown. In it, Research is a
-    single "Research Notes" line, and Mathematics / Physics sit under a "Course Notes" title.
+    single "Research Notes" line, and Mathematics / Physics sit under a "Course Notes" title,
+    each listing its areas with every course as one plain link (no dropdowns).
   - On an area's own overview page (e.g. research/njl/index.md) only that area's courses are shown.
   - Inside a course, the sidebar shows only that course and its chapters (no links to other courses).
   An area whose only page is an index (e.g. Number Theory) counts as a course by itself.
@@ -144,7 +145,49 @@
             {% set g.titled = true %}
             <li class="md-nav__item nb-group-title"><span class="md-ellipsis">Course Notes</span></li>
           {% endif %}
-          {{ item.render(nav_item, path, 1) }}
+          {% if nav_item.is_section %}
+            {#- A field (Mathematics / Physics): its areas as small headings and each course as
+                one plain link (no dropdowns; chapters are shown once you open a course). -#}
+            {% set fidx = nav_item.children | selectattr("is_index") | first %}
+            <li class="md-nav__item md-nav__item--section nb-field{% if nav_item.active %} md-nav__item--active{% endif %}">
+              <a href="{{ first_url(nav_item) }}" class="md-nav__link{% if fidx and fidx.active %} md-nav__link--active{% endif %}">
+                <span class="md-ellipsis">{{ nav_item.title }}</span>
+              </a>
+              <ul class="md-nav__list nb-tree">
+                {% for a in nav_item.children if not a.is_index %}
+                  {% if a.is_section %}
+                    {% set courses = a.children | rejectattr("is_index") | list %}
+                    <li class="md-nav__item nb-tree-area">
+                      {% if courses %}
+                        <span class="nb-tree-area-title">{{ a.title }}</span>
+                        <ul class="md-nav__list">
+                          {% for c in courses %}
+                            <li class="md-nav__item">
+                              <a href="{{ first_url(c) }}" class="md-nav__link{% if c.active %} md-nav__link--active{% endif %}">
+                                <span class="md-ellipsis">{{ c.title }}</span>
+                              </a>
+                            </li>
+                          {% endfor %}
+                        </ul>
+                      {% else %}
+                        <a href="{{ first_url(a) }}" class="md-nav__link{% if a.active %} md-nav__link--active{% endif %}">
+                          <span class="md-ellipsis">{{ a.title }}</span>
+                        </a>
+                      {% endif %}
+                    </li>
+                  {% else %}
+                    <li class="md-nav__item">
+                      <a href="{{ a.url | url }}" class="md-nav__link{% if a.active %} md-nav__link--active{% endif %}">
+                        <span class="md-ellipsis">{{ a.title }}</span>
+                      </a>
+                    </li>
+                  {% endif %}
+                {% endfor %}
+              </ul>
+            </li>
+          {% else %}
+            {{ item.render(nav_item, path, 1) }}
+          {% endif %}
         {% endif %}
       {% endfor %}
     {% endif %}
