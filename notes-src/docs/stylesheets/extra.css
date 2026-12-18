@@ -199,7 +199,7 @@ html:not([data-nb-drafts="shown"]) .nb-draft { display: none !important; }
 html[data-nb-drafts="shown"] .nb-draft-link { opacity: .6; font-style: italic; }
 .nb-toast {
   position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); z-index: 10;
-  padding: .5rem 1rem; border-radius: .3rem; font-size: .7rem;
+  padding: .5rem 1rem; border-radius: .3rem; font-size: .7rem; white-space: nowrap;
   background: var(--md-default-fg-color); color: var(--md-default-bg-color);
   box-shadow: 0 2px 8px rgba(0,0,0,.3);
 }

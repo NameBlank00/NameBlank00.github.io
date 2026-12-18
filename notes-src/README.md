@@ -75,7 +75,7 @@ as a page gets real content (the box is removed), it appears everywhere
 automatically. See `hooks/drafts.py` and `docs/javascripts/drafts.js`.
 
 To show or hide placeholders in your own browser, type the toggle code anywhere on
-the notes site (not inside the search box). The choice is remembered in that browser.
+the notes site, or into the search box (the way to do it on a phone). The choice is remembered in that browser.
 This only hides links: the pages are still public and show up in search.
 
 ## Previous / Next

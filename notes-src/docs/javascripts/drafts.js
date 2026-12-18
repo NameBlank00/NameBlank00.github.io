@@ -1,5 +1,5 @@
 // Hides links to placeholder pages (listed in window.NB_DRAFTS by hooks/drafts.py).
-// Typing the toggle code anywhere outside a text field shows or hides them; the choice
+// Typing the toggle code on the page, or into the search box, shows or hides them; the choice
 // is remembered in this browser. Only the code's SHA-256 hash is stored here.
 (function () {
   var HASH = "451ebc4416e83bf1ad1133f2ae50f32a246618929d2f877c02fcf57863a84e02";
@@ -51,19 +51,41 @@
     return Array.from(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
   }
 
-  var typed = "";
-  document.addEventListener("keydown", async function (e) {
-    var el = e.target;
-    if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
-    if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
-    typed = (typed + e.key.toLowerCase()).slice(-LEN);
-    if (typed.length < LEN || !window.crypto || !crypto.subtle) return;
-    if ((await sha256(typed)) !== HASH) return;
-    typed = "";
+  function toggle() {
     var show = root.getAttribute("data-nb-drafts") !== "shown";
     if (show) root.setAttribute("data-nb-drafts", "shown"); else root.removeAttribute("data-nb-drafts");
     try { localStorage.setItem("nb-show-drafts", show ? "1" : "0"); } catch (err) {}
     toast(show ? "Placeholder pages shown" : "Placeholder pages hidden");
+  }
+
+  async function isCode(s) {
+    return s.length === LEN && !!(window.crypto && crypto.subtle) && (await sha256(s)) === HASH;
+  }
+
+  // 1) Typed anywhere on the page (keyboard, not inside a text field).
+  var typed = "";
+  document.addEventListener("keydown", async function (e) {
+    var el = e.target;
+    if (e.ctrlKey || e.metaKey || e.altKey || !e.key || e.key.length !== 1) return;
+    if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+    typed = (typed + e.key.toLowerCase()).slice(-LEN);
+    if (!(await isCode(typed))) return;
+    typed = "";
+    toggle();
+  });
+
+  // 2) Typed into the search box (works on phones, which have no keyboard otherwise).
+  document.addEventListener("input", async function (e) {
+    var el = e.target;
+    if (!el || !el.matches || !el.matches("input.md-search__input")) return;
+    var value = el.value.trim().toLowerCase();
+    if (!(await isCode(value))) return;
+    el.value = "";
+    el.dispatchEvent(new Event("input", { bubbles: true }));  // clear the search results
+    el.blur();
+    var reset = document.querySelector("[data-md-toggle=search]");
+    if (reset) reset.checked = false;                          // close the search overlay
+    toggle();
   });
 
   mark();
