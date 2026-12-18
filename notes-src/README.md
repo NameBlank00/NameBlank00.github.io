@@ -89,3 +89,9 @@ likewise shows only the current course's chapters.
 On phones and tablets the sidebar is inside the menu, so each page shows
 "← <parent>" and "Main site" above its title (`overrides/main.html`). A chapter
 goes back to its course, a course to its field, and a field to the notes home.
+
+## Browser caching
+
+GitHub Pages lets browsers keep CSS/JS files for up to 10 minutes. `hooks/cache_bust.py`
+adds `?v=<content hash>` to the links to `extra.css` and our scripts, so after a push
+browsers load the changed files right away.

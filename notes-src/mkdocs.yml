@@ -32,6 +32,7 @@ theme:
 hooks:
   - hooks/latex.py            # turns tex/**/*.tex chapters into pages (see the file for details)
   - hooks/drafts.py           # hides placeholder pages; Previous/Next stay inside a course
+  - hooks/cache_bust.py       # versioned links to extra.css / our scripts, so pushes show at once
 watch:
   - tex                       # `mkdocs serve` rebuilds when a .tex file changes
 
