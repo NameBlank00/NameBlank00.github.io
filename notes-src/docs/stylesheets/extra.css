@@ -260,3 +260,12 @@ html[data-nb-drafts="shown"] .nb-draft-link { opacity: .6; font-style: italic; }
 [data-md-color-scheme="slate"] .md-nav--primary .nb-course-title { color: var(--nb-title-red); }
 .md-nav--primary .nb-course-title:hover,
 [data-md-color-scheme="slate"] .md-nav--primary .nb-course-title:hover { color: var(--md-accent-fg-color); }
+
+/* Dashed (Higgs) lines above the area label and under the course name, framing the heading */
+.md-nav--primary > .md-nav__list > .md-nav__item.nb-course {
+  padding-top: .8em; border-top: 2px dashed var(--nb-red);
+}
+.md-nav--primary .nb-course-title {
+  padding-bottom: .45em; margin-bottom: .5em;
+  border-bottom: 2px dashed var(--nb-red);
+}
