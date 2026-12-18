@@ -232,3 +232,21 @@ html[data-nb-drafts="shown"] .nb-draft-link { opacity: .6; font-style: italic; }
   /* In the phone/tablet menu, line the "Course Notes" title up with the links */
   .md-nav--primary > .md-nav__list > .nb-group-title > span { padding: 0 .8rem; }
 }
+
+/* Inside a course the course block is the sidebar's last item: it must not get the dashed
+   Textbooks divider (rule above), just space below the back links */
+.md-nav--primary > .md-nav__list > .md-nav__item.nb-course {
+  margin-top: 1.8em; padding-top: 0; border-top: 0;
+}
+@media screen and (max-width: 76.234375em) {
+  /* Phone/tablet menu: line the small headings up with the links (which are indented .8rem) */
+  .md-nav--primary .nb-area,
+  .md-nav--primary .nb-tree-area-title,
+  .md-nav--primary .nb-empty { margin-left: .8rem; margin-right: .8rem; }
+  .md-nav--primary .nb-area { margin-bottom: .1rem; }
+}
+@media screen and (min-width: 76.25em) {
+  /* Desktop: the area label above a course starts where the back links and course name do */
+  .md-nav--primary .nb-area,
+  .md-nav--primary .nb-empty { margin-left: 0; margin-right: 0; }
+}
