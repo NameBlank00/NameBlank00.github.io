@@ -250,3 +250,13 @@ html[data-nb-drafts="shown"] .nb-draft-link { opacity: .6; font-style: italic; }
   .md-nav--primary .nb-area,
   .md-nav--primary .nb-empty { margin-left: 0; margin-right: 0; }
 }
+
+/* Course name at the top of a course's sidebar: larger and heavier so it stands out */
+.md-nav--primary .nb-course-title {
+  font-size: 1.3em; font-weight: 800; line-height: 1.25;
+  color: var(--nb-red); margin-bottom: .35em;
+}
+.md-nav--primary .nb-course-title .md-ellipsis { white-space: normal; }  /* long names wrap */
+[data-md-color-scheme="slate"] .md-nav--primary .nb-course-title { color: var(--nb-title-red); }
+.md-nav--primary .nb-course-title:hover,
+[data-md-color-scheme="slate"] .md-nav--primary .nb-course-title:hover { color: var(--md-accent-fg-color); }
