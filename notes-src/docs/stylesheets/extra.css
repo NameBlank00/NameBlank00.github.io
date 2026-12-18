@@ -212,3 +212,6 @@ html[data-nb-drafts="shown"] .nb-draft-link { opacity: .6; font-style: italic; }
 .md-typeset .nb-up a { color: var(--nb-red); opacity: .85; }
 .md-typeset .nb-up a:hover { opacity: 1; }
 @media screen and (max-width: 76.2344em) { .md-typeset .nb-up { display: flex; } }
+
+/* ---------- Wider page on laptops and desktops (Material's default cap is 61rem ≈ 1220px) ---------- */
+.md-grid { max-width: 72rem; }   /* ≈ 1440px: more room for text and equations between the sidebars */
