@@ -29,6 +29,12 @@ theme:
     - search.highlight
     - content.code.copy
 
+hooks:
+  - hooks/latex.py            # turns tex/**/*.tex chapters into pages (see the file for details)
+  - hooks/drafts.py           # hides placeholder pages; Previous/Next stay inside a course
+watch:
+  - tex                       # `mkdocs serve` rebuilds when a .tex file changes
+
 extra:
   homepage: /                 # logo returns to the main site, not the notes home
 
@@ -45,6 +51,7 @@ markdown_extensions:
 extra_javascript:
   - javascripts/mathjax.js
   - javascripts/textbooks.js
+  - javascripts/drafts.js
   - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
 
 extra_css:

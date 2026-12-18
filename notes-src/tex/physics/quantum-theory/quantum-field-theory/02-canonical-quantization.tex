@@ -1,0 +1,44 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath, amssymb}
+\usepackage[margin=1in]{geometry}
+\input{_macros}
+
+\begin{document}
+
+\section{Canonical Quantization}
+
+We now quantize the free real scalar field of the previous chapter by
+promoting the field and its conjugate momentum to operators.
+
+\subsection{Conjugate Momentum and Hamiltonian}
+
+The momentum conjugate to $\phi$ is
+\[
+  \pi(x) = \frac{\partial \Lag}{\partial \dot\phi} = \dot\phi(x),
+\]
+and the Hamiltonian is
+\[
+  H = \int \dd^3x \left( \tfrac{1}{2}\pi^2 + \tfrac{1}{2}(\nabla\phi)^2 + \tfrac{1}{2}m^2\phi^2 \right).
+\]
+
+\subsection{Equal-Time Commutation Relations}
+
+Quantization means imposing
+\[
+  [\phi(\mathbf{x}), \pi(\mathbf{y})] = i\,\delta^{3}(\mathbf{x}-\mathbf{y}),
+  \qquad
+  [\phi(\mathbf{x}), \phi(\mathbf{y})] = [\pi(\mathbf{x}), \pi(\mathbf{y})] = 0 .
+\]
+
+\subsection{Mode Expansion}
+
+Solving the Klein--Gordon equation with these relations gives
+\[
+  \phi(x) = \int \frac{\dd^3p}{(2\pi)^3} \frac{1}{\sqrt{2E_{\mathbf{p}}}}
+  \left( a_{\mathbf{p}}\, e^{-ip\cdot x} + a_{\mathbf{p}}^\dagger\, e^{ip\cdot x} \right),
+  \qquad E_{\mathbf{p}} = \sqrt{\mathbf{p}^2 + m^2},
+\]
+where the creation and annihilation operators satisfy
+$[a_{\mathbf{p}}, a_{\mathbf{q}}^\dagger] = (2\pi)^3 \delta^3(\mathbf{p}-\mathbf{q})$.
+
+\end{document}

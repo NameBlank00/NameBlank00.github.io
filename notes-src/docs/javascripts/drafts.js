@@ -1,0 +1,70 @@
+// Hides links to placeholder pages (listed in window.NB_DRAFTS by hooks/drafts.py).
+// Typing the toggle code anywhere outside a text field shows or hides them; the choice
+// is remembered in this browser. Only the code's SHA-256 hash is stored here.
+(function () {
+  var HASH = "451ebc4416e83bf1ad1133f2ae50f32a246618929d2f877c02fcf57863a84e02";
+  var LEN = 6;
+  var root = document.documentElement;
+  var drafts = new Set(window.NB_DRAFTS || []);
+
+  function path(a) {
+    try { return new URL(a.getAttribute("href"), location.href).pathname; } catch (e) { return null; }
+  }
+
+  function mark() {
+    if (!drafts.size) return;
+    var links = document.querySelectorAll(".md-sidebar--primary a, .md-content a, .md-footer a");
+    links.forEach(function (a) {
+      if (drafts.has(path(a))) a.classList.add("nb-draft-link");
+    });
+    // A list item whose every link is a placeholder is hidden (deepest first, so
+    // sections empty out from the inside).
+    var items = Array.prototype.slice.call(
+      document.querySelectorAll(".md-sidebar--primary li, .md-content li")).reverse();
+    items.forEach(function (li) {
+      var as = li.querySelectorAll("a");
+      if (as.length && Array.prototype.every.call(as, function (a) { return a.classList.contains("nb-draft-link"); }))
+        li.classList.add("nb-draft");
+    });
+    document.querySelectorAll(".md-footer a.nb-draft-link, .md-sidebar--primary a.nb-draft-link")
+      .forEach(function (a) { a.classList.add("nb-draft"); });
+    // The "Course Notes" title is hidden when nothing below it is left.
+    document.querySelectorAll(".nb-group-title").forEach(function (t) {
+      var n = t.nextElementSibling, any = false;
+      for (; n; n = n.nextElementSibling) {
+        if (!n.classList.contains("nb-draft") && n.querySelector("a") && !n.matches(":last-child")) { any = true; break; }
+      }
+      if (!any) t.classList.add("nb-draft");
+    });
+  }
+
+  function toast(text) {
+    var t = document.createElement("div");
+    t.className = "nb-toast";
+    t.textContent = text;
+    document.body.appendChild(t);
+    setTimeout(function () { t.remove(); }, 1800);
+  }
+
+  async function sha256(s) {
+    var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+    return Array.from(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+  }
+
+  var typed = "";
+  document.addEventListener("keydown", async function (e) {
+    var el = e.target;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+    if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+    typed = (typed + e.key.toLowerCase()).slice(-LEN);
+    if (typed.length < LEN || !window.crypto || !crypto.subtle) return;
+    if ((await sha256(typed)) !== HASH) return;
+    typed = "";
+    var show = root.getAttribute("data-nb-drafts") !== "shown";
+    if (show) root.setAttribute("data-nb-drafts", "shown"); else root.removeAttribute("data-nb-drafts");
+    try { localStorage.setItem("nb-show-drafts", show ? "1" : "0"); } catch (err) {}
+    toast(show ? "Placeholder pages shown" : "Placeholder pages hidden");
+  });
+
+  mark();
+})();

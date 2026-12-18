@@ -1,0 +1,48 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath, amssymb}
+\usepackage[margin=1in]{geometry}
+\input{_macros}
+
+\begin{document}
+
+\section{Classical Field Theory}
+
+Before quantizing anything, we describe a field classically: a function
+$\phi(x)$ defined at every point of spacetime, whose dynamics follow from an
+action principle. Throughout we use the metric signature $(+,-,-,-)$ and units
+with $\hbar = c = 1$.
+
+\subsection{The Action}
+
+The action is the spacetime integral of a Lagrangian density $\Lag$, which
+depends on the field and its first derivatives:
+\[
+  S = \int \dd^4x \, \Lag(\phi, \partial_\mu \phi).
+\]
+
+\subsection{Euler--Lagrange Equations}
+
+Requiring $\delta S = 0$ for variations $\delta\phi$ that vanish on the
+boundary gives the field equation
+\[
+  \partial_\mu \left( \frac{\partial \Lag}{\partial(\partial_\mu \phi)} \right)
+  - \frac{\partial \Lag}{\partial \phi} = 0 .
+\]
+
+\subsection{Example: The Klein--Gordon Field}
+
+For a free real scalar field of mass $m$,
+\[
+  \Lag = \tfrac{1}{2}\, \partial_\mu \phi \, \partial^\mu \phi - \tfrac{1}{2} m^2 \phi^2 .
+\]
+The two pieces of the Euler--Lagrange equation are
+\begin{align}
+  \frac{\partial \Lag}{\partial(\partial_\mu \phi)} &= \partial^\mu \phi , \\
+  \frac{\partial \Lag}{\partial \phi} &= - m^2 \phi ,
+\end{align}
+so the field obeys the \textbf{Klein--Gordon equation}
+\[
+  \left( \partial_\mu \partial^\mu + m^2 \right) \phi = 0 .
+\]
+
+\end{document}

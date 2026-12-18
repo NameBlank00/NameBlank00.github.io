@@ -6,14 +6,13 @@
   - On the notes home and on a field's index page the full tree is shown. In it, Research is a
     single "Research Notes" line, and Mathematics / Physics sit under a "Course Notes" title.
   - On an area's own overview page (e.g. research/njl/index.md) only that area's courses are shown.
-  - Inside a course, the sidebar shows only that course and its chapters, with links to the
-    previous and next course in the same field.
+  - Inside a course, the sidebar shows only that course and its chapters (no links to other courses).
   An area whose only page is an index (e.g. Number Theory) counts as a course by itself.
 -#}
 {% import "partials/nav-item.html" as item with context %}
 
 {#- Find the active field, area and course -#}
-{% set ns = namespace(field=none, area=none, course=none, area_page=none, courses=[], prev=none, next=none) %}
+{% set ns = namespace(field=none, area=none, course=none, area_page=none, courses=[]) %}
 {% for f in nav.items %}
   {% if f.active and f.is_section %}{% set ns.field = f %}{% endif %}
 {% endfor %}
@@ -33,12 +32,6 @@
       {#- An area with its own overview page, viewed directly -#}
       {% set ov = a.children | selectattr("is_index") | first %}
       {% if a.active and not ns.course and ov and ov.active %}{% set ns.area_page = a %}{% endif %}
-    {% endif %}
-  {% endfor %}
-  {% for c in ns.courses %}
-    {% if c is sameas ns.course %}
-      {% if not loop.first %}{% set ns.prev = loop.previtem %}{% endif %}
-      {% if not loop.last %}{% set ns.next = loop.nextitem %}{% endif %}
     {% endif %}
   {% endfor %}
 {% endif %}
@@ -110,20 +103,6 @@
         {% endif %}
       </li>
 
-      {% if ns.prev or ns.next %}
-        <li class="md-nav__item nb-neighbors">
-          {% if ns.prev %}
-            <a href="{{ first_url(ns.prev) }}" class="md-nav__link">
-              <span class="md-ellipsis"><small>Previous course</small><br>&lsaquo; {{ ns.prev.title }}</span>
-            </a>
-          {% endif %}
-          {% if ns.next %}
-            <a href="{{ first_url(ns.next) }}" class="md-nav__link">
-              <span class="md-ellipsis"><small>Next course</small><br>{{ ns.next.title }} &rsaquo;</span>
-            </a>
-          {% endif %}
-        </li>
-      {% endif %}
 
     {% elif ns.area_page %}
       {#- An area's overview page: just that area's courses -#}

@@ -84,12 +84,6 @@
 .md-nav--primary .nb-course-title { font-weight: 700; font-size: 1.05em; }
 .md-nav--primary .nb-chapters { margin: 0 0 0 .6rem; padding-left: .4rem; border-left: 2px solid var(--md-default-fg-color--lightest); }
 .md-nav--primary .nb-empty { margin: .3rem .6rem; font-size: .9em; font-style: italic; color: var(--md-default-fg-color--light); }
-.md-nav--primary .nb-neighbors {
-  margin-top: 1.2em; padding-top: .8em; border-top: 2px dashed var(--nb-red);
-}
-.md-nav--primary .nb-neighbors small { opacity: .7; }
-.md-nav--primary .nb-neighbors .md-ellipsis { white-space: normal; }
-
 /* Logo (links back to the main site): white so it shows on the red header */
 .md-header .md-logo img, .md-nav__title .md-logo img { filter: brightness(0) invert(1); }
 [data-md-color-scheme] .md-nav__title .md-logo img { filter: none; }
@@ -199,3 +193,22 @@
 }
 /* Area name above a research course links to the area overview */
 .md-nav--primary a.nb-area:hover { color: var(--md-accent-fg-color); }
+
+/* ---------- Placeholder pages (hooks/drafts.py + javascripts/drafts.js) ---------- */
+html:not([data-nb-drafts="shown"]) .nb-draft { display: none !important; }
+html[data-nb-drafts="shown"] .nb-draft-link { opacity: .6; font-style: italic; }
+.nb-toast {
+  position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); z-index: 10;
+  padding: .5rem 1rem; border-radius: .3rem; font-size: .7rem;
+  background: var(--md-default-fg-color); color: var(--md-default-bg-color);
+  box-shadow: 0 2px 8px rgba(0,0,0,.3);
+}
+
+/* ---------- Back link above the page title (narrow screens, where the sidebar is in the menu) ---------- */
+.md-typeset .nb-up {
+  display: none; justify-content: space-between; gap: 1rem;
+  margin: -.4rem 0 .6rem; font-size: .75rem; font-weight: 500;
+}
+.md-typeset .nb-up a { color: var(--nb-red); opacity: .85; }
+.md-typeset .nb-up a:hover { opacity: 1; }
+@media screen and (max-width: 76.2344em) { .md-typeset .nb-up { display: flex; } }

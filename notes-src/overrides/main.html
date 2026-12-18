@@ -1,0 +1,41 @@
+{#-
+  Adds a "← <parent>" link (and a "Main site" link) above the page title. It's only shown on narrow screens
+  (see .nb-up in extra.css), where the sidebar with its back links is inside the menu.
+
+  Parent = the overview page of the nearest section above this page: a chapter goes
+  back to its course, a course to its field ("Physics"), a field to the notes home,
+  and the notes home to the main site.
+-#}
+{% extends "base.html" %}
+
+{% block content %}
+  {% set up = namespace(url=none, title=none) %}
+  {% for sec in page.ancestors %}
+    {% if up.url is none and sec.is_section %}
+      {% set first = sec.children | first %}
+      {% if first and first.is_page and first.url != page.url %}
+        {% set chk = namespace(n=0, ok=true) %}
+        {% for c in sec.children[1:] %}
+          {% set chk.n = chk.n + 1 %}
+          {% if not (c.is_page and c.url.startswith(first.url)) %}{% set chk.ok = false %}{% endif %}
+        {% endfor %}
+        {% if first.is_index or (chk.n > 0 and chk.ok) %}
+          {% set up.url = first.url | url %}
+          {% set up.title = sec.title %}
+        {% endif %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+  {% if up.url is none %}
+    {% if page.is_homepage %}
+      {% set up.url = config.extra.homepage | d("/", true) %}{% set up.title = "Main site" %}
+    {% else %}
+      {% set up.url = nav.homepage.url | url %}{% set up.title = "Notes" %}
+    {% endif %}
+  {% endif %}
+  <div class="nb-up">
+    <a href="{{ up.url }}">&larr; {{ up.title }}</a>
+    {% if not page.is_homepage %}<a href="{{ config.extra.homepage | d('/', true) }}">Main site</a>{% endif %}
+  </div>
+  {{ super() }}
+{% endblock %}
